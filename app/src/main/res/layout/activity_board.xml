@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1F3864"
+        android:padding="14dp">
+
+        <TextView
+            android:id="@+id/tvBoard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="板块"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textSize="11sp"
+            android:textColor="#B8C7E0" />
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/lv"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#E8EDF3"
+        android:dividerHeight="1dp" />
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:text="返回"
+        android:textColor="#1F3864"
+        android:backgroundTint="#E8EDF3" />
+
+    <!-- 隐藏的 WebView，用于联网抓取（尺寸必须真实，否则 JS 不渲染） -->
+    <FrameLayout
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:clipChildren="false">
+
+        <WebView
+            android:id="@+id/hiddenWeb"
+            android:layout_width="360dp"
+            android:layout_height="480dp"
+            android:layout_marginStart="-2000dp"
+            android:layout_marginTop="-2000dp"
+            android:alpha="0.01" />
+    </FrameLayout>
+</LinearLayout>
