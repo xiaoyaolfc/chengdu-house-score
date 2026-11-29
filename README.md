@@ -291,6 +291,44 @@ app/src/main/java/com/cdhouse/score/
 
 ---
 
+## 支持这个项目
+
+如果这个工具帮你少踩了一个坑，或者省下了几次白跑的时间，可以请我喝杯咖啡。
+
+<table>
+<tr>
+<td width="260">
+
+<img src="docs/donate/wechat-qr.png" width="240" alt="微信赞赏码">
+
+</td>
+<td>
+
+**微信扫码赞赏**
+
+金额随意，一元也是心意。
+
+这个项目完全免费开源，没有广告、没有付费墙、不收集任何用户数据。
+
+你的支持会用在：
+
+- 高德 POI 配额续费（每月 5 万次，查 8000 个小区）
+- 成都各板块的实地核实（规划、产业这两项要人工判断）
+- 后续接入更多城市
+
+**比捐款更有用的支持**：
+
+- ⭐ Star 这个仓库，让更多人搜到
+- 🐛 发现问题提 [Issue](https://github.com/z1148730232-max/chengdu-house-score/issues)
+- 🔧 板块评分有异议，直接 PR 改 [BoardConfig.kt](app/src/main/java/com/cdhouse/score/data/BoardConfig.kt)
+- 📢 把项目分享给正在看房的朋友
+
+</td>
+</tr>
+</table>
+
+---
+
 ## License
 
 [MIT](LICENSE)
