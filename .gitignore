@@ -21,3 +21,5 @@ Thumbs.db
 !docs/*.apk
 *.png
 !docs/screenshots/*.png
+.release_id
+.upload_url
