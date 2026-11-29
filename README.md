@@ -4,6 +4,10 @@
 
 一个跑在 Android 上的成都二手房选筹工具。数据全部实时抓取，不预置任何小区库。
 
+| 输入 | 按板块查 | 评分报告 |
+|---|---|---|
+| ![输入](docs/screenshots/01-main.png) | ![板块](docs/screenshots/03-board-list.png) | ![报告](docs/screenshots/04-report.png) |
+
 ---
 
 ## 它解决什么问题
