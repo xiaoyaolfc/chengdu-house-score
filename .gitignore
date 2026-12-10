@@ -24,3 +24,10 @@ Thumbs.db
 !docs/donate/*.png
 .release_id
 .upload_url
+
+# ══════ 桌面版（desktop/）══════
+desktop/.venv/
+desktop/.data/
+desktop/config.toml
+__pycache__/
+*.pyc

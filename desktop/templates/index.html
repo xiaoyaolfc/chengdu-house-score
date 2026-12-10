@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成都买房打分</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>成都买房打分</h1>
+    <p class="sub">输入小区名和预算，联网抓真实在售房源，按 10 维度打分</p>
+    <div id="status" class="status">检测登录状态…</div>
+  </header>
+
+  <section class="card form">
+    <div class="field">
+      <label>小区名</label>
+      <input id="name" type="text" placeholder="如：瑞雪港湾、蓝岸丽景" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>预算（万）</label>
+      <input id="budget" type="number" value="100" min="1" step="1">
+      <div class="quick">
+        <button data-v="80">80</button><button data-v="100">100</button>
+        <button data-v="150">150</button><button data-v="200">200</button>
+        <button data-v="300">300</button>
+      </div>
+    </div>
+    <div class="field row">
+      <label class="switch-label">
+        <input id="elevator" type="checkbox"> 要求有电梯
+      </label>
+    </div>
+    <button id="go" class="primary">开始打分</button>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>按板块查</h2>
+    </div>
+    <div class="chips" id="boards">
+      {% for b in boards %}<button class="chip" data-board="{{ b }}">{{ b }}</button>{% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>高德 Key</h2>
+      <span id="keystate" class="tag {{ 'ok' if amap_set else 'warn' }}">
+        {{ ('已设置 · 尾号 ' ~ amap_tail) if amap_set else '未设置（板块分将回退到规则推算）' }}
+      </span>
+    </div>
+    <div class="field inline">
+      <input id="amapkey" type="text" placeholder="粘贴高德「Web服务」Key（32 位）">
+      <button id="savekey">保存并测试</button>
+    </div>
+    <p class="hint">
+      console.amap.com 注册 → 个人实名认证 → 创建应用 → 添加 Key，服务平台<b>必须选「Web服务」</b>。
+      每查一个小区消耗 6 次请求，个人认证 5 万次/月。
+    </p>
+  </section>
+
+  <div id="progress" class="progress hidden"></div>
+
+  <section id="board-result" class="card hidden">
+    <div class="card-head"><h2 id="board-title"></h2></div>
+    <div id="board-list" class="board-list"></div>
+  </section>
+
+  <section id="report" class="hidden"></section>
+
+  <footer>
+    数据来源：贝壳实时抓取 · 高德 POI 实测<br>
+    本报告由固定规则计算，非市场共识估值。房源 1–3 个月即失效，签约前须重新核验。
+  </footer>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

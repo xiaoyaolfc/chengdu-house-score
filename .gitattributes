@@ -1,0 +1,4 @@
+# Windows 批处理必须是 CRLF，否则 cmd 解析会错乱
+# 用 -text 表示不做任何行尾转换，原样保留 CRLF 存进仓库
+*.bat -text
+*.cmd -text
